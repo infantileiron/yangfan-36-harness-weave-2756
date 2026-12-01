@@ -3,7 +3,7 @@ from fastapi.responses import FileResponse, Response
 
 from src.business.profile import PROFILE
 from src.config.settings import ARTIFACTS, Session
-from src.constants.workflow import Decision
+from src.constants.workflow import Decision, Stage
 from src.services import reviews, runs
 from src.utils.csv_data import render_csv
 
@@ -15,8 +15,8 @@ def result_keys():
 def download(run_id):
     with Session() as db:
         run = runs.require(db, run_id)
-        if not run.artifact:
-            raise HTTPException(409, "计算完成后才能导出。")
+        if run.status != Stage.SUCCEEDED.value or not run.artifact:
+            raise HTTPException(409, "计算单当前状态不可导出，请确认计算成功且未因校表变更失效。")
         path = ARTIFACTS / run.artifact
         if not path.is_file():
             raise HTTPException(409, "找不到导出产物，请创建新的计算单。")

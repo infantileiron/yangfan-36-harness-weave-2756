@@ -13,6 +13,7 @@ from src.middlewares.headers import add_headers
 from src.middlewares.throttle import login_limit
 from src.models.dataset import Dataset
 from src.routes import auth, workspace
+from src.routes.calibrations import router as calibration_router
 from src.routes.dependencies import current_account
 
 logger = logging.getLogger(__name__)
@@ -34,6 +35,7 @@ app.middleware("http")(login_limit)
 app.middleware("http")(add_headers)
 app.include_router(auth.router, prefix="/api")
 app.include_router(workspace.router, prefix="/api")
+app.include_router(calibration_router, prefix="/api", dependencies=[Depends(current_account)])
 app.include_router(domain_router, prefix="/api", dependencies=[Depends(current_account)])
 
 

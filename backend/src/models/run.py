@@ -18,6 +18,9 @@ class Run(Base):
     result: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     artifact: Mapped[str | None] = mapped_column(String(100))
     error: Mapped[str | None] = mapped_column(Text)
+    # 本次计算所依据的校表版本快照，形如 {"ZS-1": 3}；签发时核对是否仍为生效版本
+    calibration_version: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    invalidation_reason: Mapped[str | None] = mapped_column(Text)
     lease: Mapped[str | None] = mapped_column(String(36))
     attempts: Mapped[int] = mapped_column(default=0)
     started_at: Mapped[datetime | None]

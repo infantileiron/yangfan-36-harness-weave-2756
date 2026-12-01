@@ -12,6 +12,7 @@ class Stage(str, Enum):
     RUNNING = "running"
     SUCCEEDED = "succeeded"
     FAILED = "failed"
+    INVALIDATED = "invalidated"
 
 
 class Decision(str, Enum):
